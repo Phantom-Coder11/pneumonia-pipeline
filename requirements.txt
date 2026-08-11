@@ -1,0 +1,15 @@
+# Core dependencies for training locally and for serving.
+# (On Kaggle you do NOT need this file - Kaggle already has TensorFlow + GPU.)
+tensorflow-cpu==2.16.*
+scikit-learn
+matplotlib
+pillow
+pyyaml
+numpy
+fastapi==0.111.*
+uvicorn[standard]==0.30.*
+python-multipart
+
+# Optional Track B extras (uncomment if you want experiment tracking / data versioning):
+# mlflow
+# dvc[gdrive]

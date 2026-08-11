@@ -1,0 +1,22 @@
+# Optional "professional" path (Track B). Run the whole pipeline with:
+#     dvc repro
+# If DVC ever confuses you, just use the simple runner instead:
+#     python main.py
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/model.py
+      - src/data.py
+      - params.yaml
+    outs:
+      - artifacts/model.keras
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - artifacts/model.keras
+    metrics:
+      - artifacts/metrics.json:
+          cache: false

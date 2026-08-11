@@ -1,0 +1,26 @@
+# ============================================================
+# All settings live here. Change values HERE, never inside the code.
+# This single habit is what makes the project reproducible.
+# ============================================================
+
+data:
+  # Folder that contains train/ test/ val/ after you unzip the Kaggle dataset.
+  data_dir: "data/chest_xray"
+  img_size: 224          # every image is resized to 224 x 224 pixels
+  batch_size: 32         # how many images the model looks at per step
+  val_split: 0.2         # we carve a validation set out of train/ (the given val/ is too small)
+  seed: 42               # fixed seed = same split every time = reproducible
+
+model:
+  dropout: 0.30          # turns off 30% of connections during training to reduce overfitting
+
+train:
+  epochs_head: 6         # phase 1: train only the new classifier head
+  epochs_finetune: 4     # phase 2: unfreeze the top of the backbone and fine-tune
+  lr_head: 0.001         # learning rate for phase 1
+  lr_finetune: 0.00002   # much smaller learning rate for phase 2
+
+paths:
+  model_out: "artifacts/model.keras"
+  metrics_out: "artifacts/metrics.json"
+  confusion_out: "artifacts/confusion_matrix.png"
