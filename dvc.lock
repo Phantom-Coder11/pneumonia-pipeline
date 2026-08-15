@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: 292d4ff2d8cecd8a49dadf93cb01c266
+      size: 1204
+    - path: src/data.py
+      hash: md5
+      md5: 6285292fd5a939a80a4358c4a077174f
+      size: 2426
+    - path: src/model.py
+      hash: md5
+      md5: 0adf6db012de2d24608b7e5136d8bc78
+      size: 1614
+    - path: src/train.py
+      hash: md5
+      md5: 0297b3d8198ebf4a643cdc05b9cc5c3a
+      size: 2512
+    outs:
+    - path: artifacts/model.keras
+      hash: md5
+      md5: 1419518b95c8a775a32e9e6251c7f692
+      size: 21878543
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: artifacts/model.keras
+      hash: md5
+      md5: 1419518b95c8a775a32e9e6251c7f692
+      size: 21878543
+    - path: src/evaluate.py
+      hash: md5
+      md5: c743d4596ba63a97f961f37f027d042e
+      size: 2162
+    outs:
+    - path: artifacts/metrics.json
+      hash: md5
+      md5: ad8c8d78b7722c031eba24f59b43e3b7
+      size: 110
